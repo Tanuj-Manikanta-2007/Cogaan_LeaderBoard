@@ -1,143 +1,102 @@
-# Retro Reboot 2.0 by COGAAN — Tournament Scoring & Leaderboard Web App
+# COGAAN Events
 
-Official tournament scoring, live leaderboards, volunteer mobile scoring station, and administrative audit system for **Retro Reboot 2.0**, organized by **COGAAN** (*Coding • Gaming • Animation*).
+COGAAN Events is a multi-event scoring and leaderboard platform for COGAAN activities. Organizers can publish event posters and descriptions, manage participants and games, collect volunteer-entered scores, review corrections, and share event-specific leaderboards.
 
-- **Event Date**: 12th Oct
-- **Room**: Manjeera
-- **Time**: 9am - 4pm
+## Features
 
----
+- **Event directory and administration:** View public event cards and manage event details, dates, venues, posters, and publication settings from the site admin portal.
+- **Event-specific pages:** Each event has its own leaderboard, volunteer scoring station, and admin dashboard.
+- **Participant and game management:** Register participants individually or import them from Excel, create games, and configure non-overlapping score-to-points rules.
+- **Volunteer scoring:** Volunteers use an event PIN and can enter awarded points directly or submit a raw score for automatic scoring. Submissions are associated with the volunteer and protected against duplicate retries.
+- **Corrections and audit history:** Volunteers can request score corrections; event admins review and approve or reject requests. Score submissions, corrections, and volunteer activity are auditable.
+- **Leaderboards and Excel exports:** Publish or hide results and download event-scoped reports for standings, participant rosters, player points, score history, and volunteer activity.
+- **Retro arcade interface:** Responsive Next.js UI with COGAAN branding and event posters.
 
-## 🌟 Key Features
+## Tech stack
 
-### 1. Dual Volunteer Scoring Options (Mobile-First 320px–430px)
-- **Option 1: Enter Points Directly (Manual Mode)**:
-  - Input awarded points directly between `1` and `100`.
-  - Raw score is optional.
-  - Recorded as `scoring_method = 'manual'`.
-  - Always available, even if rules are configured for that game.
-- **Option 2: Enter Raw Score (Automatic Mode)**:
-  - Input raw score; evaluated against active server ranges.
-  - Live server preview of points.
-  - If no rules are configured: prompts *"No score-to-points logic configured for this game. Please use Enter Points Directly."* with 1-click switch preserving selected player and game.
-  - Recorded as `scoring_method = 'automatic'`.
-- **Double-Tap & Retry Safeguards**:
-  - Immediate submit button lock.
-  - Client-generated UUIDv4 idempotency key.
+- Next.js 14 App Router, React 18, and TypeScript
+- Tailwind CSS
+- Supabase PostgreSQL and Storage; database access is performed by server routes
+- ExcelJS for XLSX reports
+- Zod for input validation
 
-### 2. Admin Support & Score Correction Workflow
-- Every accepted score displays an **"Admin Support / Correct Score"** button.
-- Opens prefilled popup with original player, game, score, points, and method.
-- Volunteer can change player, game, score, points, and method with a mandatory reason.
-- Submits request as `pending` without overwriting the original entry.
-- Admin reviews at `/admin/correction-requests` with side-by-side comparison.
-- Atomic approval updates score, logs to immutable `score_correction_history`, recalculates leaderboard, and creates audit trail.
+## Requirements
 
-### 3. Consolidated Admin Volunteer Activity Center (`/admin/volunteer-activity`)
-- Prominent button on main Admin Dashboard.
-- 11-column consolidated table:
-  1. Volunteer ID / Name
-  2. Player university roll number
-  3. Player name
-  4. Game
-  5. Action performed
-  6. Raw score or old score → new score
-  7. Points or old points → new points
-  8. Exact timestamp
-  9. Status
-  10. Correction-request details
-  11. View Details action (opens audit drawer)
+- Node.js 18 or newer
+- A Supabase project
 
-### 4. Excel Exports (5 Sanitized Reports)
-- **Player-Wise Game Points Matrix Report** (`Retro_Reboot_Player_Points_YYYY-MM-DD.xlsx`):
-  - Every registered player in rows.
-  - Dynamic columns for every admin-created game with official best points.
-  - `Total Points` column summing best points across all games.
-  - Roll numbers and phone numbers explicitly styled as text to preserve leading zeros.
-  - Frozen header row and auto-filter enabled.
-  - Sanitized against formula injection (`=`, `+`, `-`, `@`).
-- **Official Leaderboard Standings**
-- **Registered Players Roster**
-- **Complete Score History Audit**
-- **Volunteer Activity & Correction Audit**
+## Local setup
 
-### 5. Access Control & Event PIN Gate
-- **6-digit Admin PIN**, configured through `ADMIN_PIN_HASH` (legacy `EVENT_ADMIN_PIN_HASH` is also recognized)
-- **4-digit Volunteer PIN**, configured through `EVENT_VOLUNTEER_PIN_HASH`
-- PIN verification validates salted scrypt hashes and pairs with individual volunteer identity attribution (`VOL-01`, `Volunteer Alex`).
+1. Install dependencies:
 
----
+   ```bash
+   npm install
+   ```
 
-## 🛠️ Tech Stack
-- **Frontend & Backend**: Next.js 14 App Router, TypeScript, React 18
-- **Styling**: Tailwind CSS with Retro Arcade palette (`#0B0D14` canvas, `#F5B800` COGAAN Gold, CRT scanlines)
-- **Database & Auth**: Supabase PostgreSQL with Row Level Security (RLS)
-- **Spreadsheets**: ExcelJS (server-side generation with formula injection protection)
-- **Validation**: Zod (client & server)
+2. Create a local environment file from the template:
 
----
+   ```bash
+   cp .env.example .env.local
+   ```
 
-## 🚀 Getting Started
+   On Windows PowerShell, use `Copy-Item .env.example .env.local`.
 
-### 1. Prerequisites
-- Node.js 18+ or 20+ LTS
+3. Configure the Supabase URL and server-only secret key, then create the site admin PIN hash:
 
-### 2. Install Dependencies
-```bash
-npm install
-```
+   ```bash
+   node scripts/hash-pin.mjs <six-digit-admin-pin>
+   ```
 
-### 3. Run Automated Tests
+   Put the resulting `scrypt$...` value in `ADMIN_PIN_HASH`. Set a random `SESSION_SECRET` of at least 16 characters and choose a separate `FLUSH_PASSWORD`. Never expose the Supabase secret key or these values in client-side code or commit them to the repository.
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+   Visit [http://localhost:3000](http://localhost:3000).
+
+## Application routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Public directory of events |
+| `/admin` | Site admin: create and edit events |
+| `/events/[slug]/leaderboard` | Public leaderboard for an event |
+| `/events/[slug]/volunteer` | Volunteer scoring station |
+| `/events/[slug]/admin` | Event dashboard |
+| `/events/[slug]/admin/players` | Manage event participants |
+| `/events/[slug]/admin/games` | Manage games and scoring rules |
+| `/events/[slug]/admin/correction-requests` | Review score correction requests |
+| `/events/[slug]/admin/volunteer-activity` | Review volunteer and correction activity |
+| `/events/[slug]/admin/exports` | Download event reports |
+
+## Supabase setup
+
+1. Create a Supabase project.
+2. In the SQL Editor, run [`supabase/migrations/20261229000000_init_cogaan_events.sql`](supabase/migrations/20261229000000_init_cogaan_events.sql).
+3. Create a **public** Storage bucket named `event-posters` for event poster images. Poster uploads are handled by the server using the secret key.
+4. Add the environment variables from `.env.example` to `.env.local` for local use and to your hosting provider for deployment.
+5. Start the application and create events through `/admin`. Set volunteer PINs in the event settings.
+
+The migration creates the event, participant, game, scoring, and audit tables. No seed data is included; events and their information are added through the admin portal.
+
+## Tests and production
+
+Run the automated logic tests:
+
 ```bash
 npm run test
 ```
-Runs 22 unit and business logic tests verifying roll-number normalization, formula sanitization, range collision detection, dual scoring modes, best-score hierarchy, and replay summation protection.
 
-### 4. Run Development Server
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) to view the application:
-- `/` — Tournament Landing Page
-- `/leaderboard` — Public Standings
-- `/volunteer` — Volunteer Scoring Station
-- `/admin` — Admin Control Dashboard
-- `/admin/volunteer-activity` — Consolidated Volunteer Audit Center
-- `/admin/correction-requests` — Score Correction Queue
-- `/admin/players` — Player Registrations
-- `/admin/games` — Games & Scoring Rules
-- `/admin/exports` — Excel Export Center
+Create and run a production build:
 
-### 5. Production Build
 ```bash
 npm run build
 npm run start
 ```
 
----
+## Deployment
 
-## 🗄️ Supabase Production Database Setup
-
-1. Create a new Supabase project at [https://supabase.com](https://supabase.com).
-2. Open the **SQL Editor** in the Supabase Dashboard.
-3. Run the schema migration from:
-   `supabase/migrations/20261010000000_init_retro_reboot.sql`
-4. (Optional) Run seed data from:
-   `supabase/seed.sql`
-5. Copy your project credentials into `.env.local`:
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-   SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-  ADMIN_PIN_HASH=scrypt$your-salt-hex$your-derived-key-hex
-  EVENT_VOLUNTEER_PIN_HASH=your-volunteer-pin-sha256-hash
-   ```
-
----
-
-## 🌐 Vercel Deployment
-
-1. Push this repository to GitHub or GitLab.
-2. In Vercel, click **"Add New Project"** and import the repository.
-3. Configure the Environment Variables listed in `.env.example`.
-4. Deploy! Next.js App Router edge and serverless routes will handle all API endpoints and static pages.
+Deploy the repository to a Node.js hosting provider such as Vercel. Configure `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ADMIN_PIN_HASH`, `SESSION_SECRET`, and `FLUSH_PASSWORD` as server-side environment variables before deploying. Apply the Supabase migration and create the `event-posters` Storage bucket first.
