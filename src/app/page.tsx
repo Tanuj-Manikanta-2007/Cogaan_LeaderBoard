@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { Calendar, ArrowRight, ShieldAlert } from "lucide-react";
+import Image from "next/image";
+import {
+  Calendar,
+  ArrowRight,
+  ShieldAlert,
+  Code2,
+  Gamepad2,
+  Clapperboard,
+  Trophy,
+} from "lucide-react";
 import { DataStore } from "@/services/data-store";
 import { PublicEvent } from "@/types/database";
 import { EventPoster } from "@/components/events/EventPoster";
@@ -34,32 +43,78 @@ export default async function HomePage() {
         <div className="absolute top-1/4 left-1/4 w-[420px] h-[420px] bg-cogaan-gold/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
-          {/* One Side: Cogaan Info (Placeholder Text Only) */}
+          {/* One Side: COGAAN Club Info */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 sm:p-8 bg-arcade-surface border border-arcade-border rounded-2xl crt-scanlines space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-arcade-card border border-cogaan-gold/40 text-xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-bold text-cogaan-gold tracking-wide font-mono">
-                  COGAAN
-                </span>
+            <div className="p-6 sm:p-8 bg-arcade-surface border border-arcade-border rounded-2xl crt-scanlines space-y-6">
+              <div className="flex items-center gap-4">
+                <div className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl overflow-hidden bg-black border border-cogaan-gold/40 p-1.5 shadow-neon flex items-center justify-center">
+                  <Image
+                    src="/brand/cogaan-logo.png"
+                    alt="COGAAN — Coding, Gaming & Animation Club logo"
+                    width={96}
+                    height={96}
+                    className="object-contain"
+                    priority
+                  />
+                </div>
+                <div className="space-y-2 min-w-0">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-arcade-card border border-cogaan-gold/40 text-[11px]">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                    <span className="font-bold text-cogaan-gold tracking-wide font-mono uppercase truncate">
+                      GITAM University &middot; Hyderabad
+                    </span>
+                  </div>
+                  <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-none">
+                    COGAAN <span className="text-cogaan-gold">Events</span>
+                  </h1>
+                </div>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-                Cogaan <span className="text-cogaan-gold">Events</span>
-              </h1>
+              <div className="space-y-3">
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  <span className="font-semibold text-white">COGAAN</span> is the{" "}
+                  <span className="font-semibold text-cogaan-gold">
+                    Coding, Gaming &amp; Animation
+                  </span>{" "}
+                  club at GITAM University, Hyderabad. We host competitive gaming
+                  tournaments, technical games, and interactive campus events.
+                </p>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  This hub records every club event, tracks volunteer-verified scores,
+                  and publishes official leaderboards so participants can follow standings
+                  and past results in one place.
+                </p>
+              </div>
 
-              <p className="text-sm text-slate-300 leading-relaxed">
-                [Placeholder: Add a short introduction about Cogaan here.]
-              </p>
+              <div className="grid grid-cols-3 gap-2.5">
+                <div className="px-3 py-2.5 rounded-xl bg-arcade-card border border-arcade-border flex flex-col items-center gap-1.5 text-center">
+                  <Code2 className="w-4 h-4 text-cogaan-gold" />
+                  <span className="text-[11px] font-bold tracking-wide text-slate-200 uppercase">
+                    Coding
+                  </span>
+                </div>
+                <div className="px-3 py-2.5 rounded-xl bg-arcade-card border border-arcade-border flex flex-col items-center gap-1.5 text-center">
+                  <Gamepad2 className="w-4 h-4 text-cogaan-gold" />
+                  <span className="text-[11px] font-bold tracking-wide text-slate-200 uppercase">
+                    Gaming
+                  </span>
+                </div>
+                <div className="px-3 py-2.5 rounded-xl bg-arcade-card border border-arcade-border flex flex-col items-center gap-1.5 text-center">
+                  <Clapperboard className="w-4 h-4 text-cogaan-gold" />
+                  <span className="text-[11px] font-bold tracking-wide text-slate-200 uppercase">
+                    Animation
+                  </span>
+                </div>
+              </div>
 
-              <p className="text-xs text-slate-400 leading-relaxed">
-                [Placeholder: Add club details, mission, social links, or contact information here.]
-              </p>
-
-              <div className="pt-2 border-t border-arcade-border/60 flex flex-wrap gap-3">
+              <div className="pt-4 border-t border-arcade-border/60 flex flex-wrap items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
+                  <Trophy className="w-3.5 h-3.5 text-cogaan-gold/80" />
+                  Event Archive &amp; Leaderboards
+                </span>
                 <Link
                   href="/admin"
-                  className="px-4 py-2.5 bg-arcade-card hover:bg-arcade-border border border-arcade-border text-slate-200 font-semibold text-xs rounded-xl flex items-center gap-2 transition-all"
+                  className="px-4 py-2 bg-arcade-card hover:bg-arcade-border border border-arcade-border text-slate-200 font-semibold text-xs rounded-xl flex items-center gap-2 transition-all"
                 >
                   <ShieldAlert className="w-4 h-4 text-rose-400" />
                   <span>Admin Portal</span>

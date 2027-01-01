@@ -1,6 +1,6 @@
 # COGAAN Events
 
-COGAAN Events is a multi-event scoring and leaderboard platform for COGAAN activities. Organizers can publish event posters and descriptions, manage participants and games, collect volunteer-entered scores, review corrections, and share event-specific leaderboards.
+COGAAN Events is the official multi-event record, scoring, and leaderboard platform for **COGAAN** — the **Coding, Gaming, and Animation Club** at **GITAM University, Hyderabad**. Organizers can publish event posters and descriptions for gaming and technical game events, manage participants and games, collect volunteer-entered scores, review corrections, and share event-specific leaderboards.
 
 ## Features
 

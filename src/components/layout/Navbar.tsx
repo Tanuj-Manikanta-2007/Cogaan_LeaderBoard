@@ -29,9 +29,12 @@ export function Navbar() {
               priority
             />
           </div>
-          <div>
-            <span className="font-black text-lg tracking-wider text-white group-hover:text-cogaan-gold transition-colors">
+          <div className="leading-tight">
+            <span className="block font-black text-lg tracking-wider text-white group-hover:text-cogaan-gold transition-colors">
               COGAAN <span className="text-cogaan-gold">EVENTS</span>
+            </span>
+            <span className="hidden sm:block text-[10px] font-mono uppercase tracking-widest text-slate-400">
+              GITAM Hyderabad
             </span>
           </div>
         </Link>
